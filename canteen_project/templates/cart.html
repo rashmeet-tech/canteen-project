@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .cart-box {
+            background-color: white;
+            width: 350px;
+            margin: 15px auto;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        button {
+            margin: 5px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background-color: green;
+            color: white;
+        }
+
+        .remove-btn {
+            background-color: red;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>Your Cart 🛒</h1>
+
+{% if cart %}
+    
+    {% for item, qty in cart.items() %}
+    <div class="cart-box">
+        <h3>{{ item }}</h3>
+        <p>Quantity: {{ qty }}</p>
+
+        <form action="/add" method="POST" style="display:inline;">
+            <button class="add-btn" name="item" value="{{ item }}">+</button>
+        </form>
+
+        <form action="/remove" method="POST" style="display:inline;">
+            <button class="remove-btn" name="item" value="{{ item }}">-</button>
+        </form>
+    </div>
+    {% endfor %}
+
+    <a href="/order">Place Order ✅</a>
+
+{% else %}
+
+    <h2>Your Cart is Empty 😔</h2>
+
+{% endif %}
+
+<br>
+<a href="/menu">Back to Menu</a>
+
+</body>
+</html>

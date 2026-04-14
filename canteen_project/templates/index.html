@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Canteen</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        h1 {
+            color: #ff5733;
+        }
+
+        .menu-box {
+            background-color: white;
+            width: 300px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>Welcome to Canteen 🍔</h1>
+<h2>Select Your Favorite Food</h2>
+
+{% for item, emoji in menu.items() %}
+<div class="menu-box">
+    <form action="/add" method="POST">
+        <p>{{ item }} {{ emoji }}</p>
+        <button name="item" value="{{ item }}">Add</button>
+    </form>
+</div>
+{% endfor %}
+
+<a href="/cart">View Cart 🛒</a>
+
+</body>
+</html>
